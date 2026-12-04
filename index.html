@@ -4,403 +4,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BSENFLOW | Social Network</title>
-
+<meta name="theme-color" content="#080B14">
+<title>BSENFLOW | Connect Beyond</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-body {
-  background: #080b12;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-.app {
-  max-width: 480px;
-  min-height: 100vh;
-  margin: auto;
-  background: #0d111c;
-  padding-bottom: 85px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 17px;
-  border-bottom: 1px solid #20283a;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  background: linear-gradient(90deg,#fff,#318bff);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.header-icons {
-  display: flex;
-  gap: 20px;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.stories {
-  display: flex;
-  gap: 15px;
-  padding: 20px 15px;
-  overflow-x: auto;
-}
-
-.story {
-  min-width: 65px;
-  text-align: center;
-  font-size: 11px;
-  color: #c5cce0;
-}
-
-.story img {
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  object-fit: cover;
-  padding: 3px;
-  border: 2px solid #278bff;
-  margin-bottom: 7px;
-}
-
-.post {
-  margin: 12px;
-  background: #151c2b;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid #273249;
-}
-
-.post-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 15px;
-}
-
-.avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.username {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.verified {
-  color: #328dff;
-}
-
-.post-image {
-  width: 100%;
-  height: 350px;
-  object-fit: cover;
-  display: block;
-}
-
-.post-actions {
-  display: flex;
-  gap: 20px;
-  padding: 15px;
-  font-size: 23px;
-}
-
-.post-actions span {
-  cursor: pointer;
-}
-
-.like.active {
-  color: #ff4774;
-}
-
-.caption {
-  padding: 0 15px 18px;
-  font-size: 14px;
-  color: #e0e6f5;
-  line-height: 1.6;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 480px;
-  background: rgba(12,17,29,.97);
-  border-top: 1px solid #273249;
-  display: flex;
-  justify-content: space-around;
-  padding: 15px 5px;
-  z-index: 10;
-}
-
-.nav-item {
-  background: none;
-  border: none;
-  color: #8995ad;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.nav-item.active {
-  color: #3295ff;
-  text-shadow: 0 0 12px #278bff;
-}
-
-.page {
-  display: none;
-  padding: 15px;
-}
-
-.page.active {
-  display: block;
-}
-
-.profile {
-  text-align: center;
-  padding: 30px 15px;
-}
-
-.profile img {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  border: 3px solid #3295ff;
-  object-fit: cover;
-}
-
-.stats {
-  display: flex;
-  justify-content: space-around;
-  margin: 25px 0;
-}
-
-.stats strong {
-  display: block;
-  font-size: 20px;
-}
-
-.btn {
-  background: linear-gradient(90deg,#1269e8,#36a4ff);
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.create-box {
-  background: #151c2b;
-  padding: 20px;
-  border-radius: 15px;
-}
-
-input, textarea {
-  width: 100%;
-  margin: 12px 0;
-  padding: 13px;
-  background: #080d18;
-  color: white;
-  border: 1px solid #293850;
-  border-radius: 9px;
-}
-
-.explore-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.explore-grid img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-h2 {
-  margin-bottom: 15px;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080B14;color:#F7F9FF;font-family:Inter,Arial,sans-serif}
+.app{max-width:480px;min-height:100vh;margin:auto;padding-bottom:100px;background:radial-gradient(ellipse at top,rgba(36,105,220,.16),transparent 45%),#080B14}
+header{height:75px;padding:0 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff17;position:sticky;top:0;z-index:5;background:#080b14f5;backdrop-filter:blur(18px)}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px;background:linear-gradient(110deg,#fff,#55A5FF);-webkit-background-clip:text;color:transparent}
+.logo small{display:block;font-size:8px;letter-spacing:4px;color:#8498B8;text-align:center;margin-top:3px}
+.icon-btn{background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.page{display:none;padding:17px 15px}
+.page.active{display:block}
+.section-title{font-size:20px;font-weight:800;margin:10px 0 18px}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:20px 15px;scrollbar-width:none}
+.story{min-width:65px;text-align:center;font-size:11px;color:#B7C2D8}
+.story-ring{width:66px;height:66px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#28A5FF,#754BFF,#D65EFF);margin-bottom:7px}
+.story img{width:100%;height:100%;object-fit:cover;border:3px solid #0D1422;border-radius:50%}
+.post{margin:5px 12px 22px;border:1px solid #ffffff17;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#172033,#101522)}
+.post-user{padding:15px;display:flex;align-items:center;gap:11px}
+.avatar{width:43px;height:43px;object-fit:cover;border-radius:50%;border:2px solid #358BFF}
+.user-name{font-size:13px;font-weight:700}
+.user-sub{font-size:10px;color:#8490A8;margin-top:4px}
+.verified{color:#399BFF}
+.post-image{display:block;width:100%;height:350px;object-fit:cover}
+.post-actions{padding:15px 16px 8px;display:flex;gap:19px;align-items:center}
+.action{font-size:25px;cursor:pointer;color:#EAF1FF;background:none;border:0}
+.action.liked{color:#FF4F83}
+.action.save{margin-left:auto}
+.likes{font-size:12px;font-weight:700;padding:3px 16px}
+.caption{padding:7px 16px 17px;font-size:12px;line-height:1.7;color:#CBD5E8}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;min-height:78px;display:flex;justify-content:space-around;align-items:center;background:#0c121ff7;backdrop-filter:blur(20px);border-top:1px solid #ffffff17;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
+.nav-btn{background:none;border:none;color:#8794AC;font-size:23px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:48px}
+.nav-btn small{font-size:9px}
+.nav-btn.active{color:#48A0FF}
+.nav-btn.create{background:linear-gradient(135deg,#258BFF,#6B60FF);color:white;width:46px;height:46px;min-width:46px;border-radius:16px;font-size:28px;box-shadow:0 5px 24px #217bff55}
+.nav-profile-photo{width:35px;height:35px;border-radius:50%;object-fit:cover;padding:2px;border:2px solid #399BFF;box-shadow:0 0 15px #278bff90}
+.profile-head{text-align:center;padding:25px 10px}
+.profile-photo{width:110px;height:110px;border-radius:50%;border:3px solid #4198FF;padding:3px;object-fit:cover;box-shadow:0 0 25px #278bff55}
+.profile-name{font-size:23px;font-weight:800;margin-top:13px}
+.profile-user{color:#4A9EFF;font-size:12px;margin-top:5px}
+.profile-bio{font-size:12px;color:#B9C6DC;margin-top:12px;line-height:1.8}
+.stats{display:flex;justify-content:space-around;padding:22px 5px;text-align:center}
+.stats strong{display:block;font-size:19px}
+.stats span{font-size:10px;color:#8490A8}
+.primary-btn{background:linear-gradient(110deg,#1476F8,#4C9EFF);color:white;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer}
+.outline-btn{background:transparent;border:1px solid #398EFF;color:#58A4FF;border-radius:12px;padding:12px 22px;cursor:pointer}
+.create-card{background:#111827;padding:20px;border:1px solid #ffffff17;border-radius:18px}
+input,textarea{width:100%;padding:13px;margin:12px 0;background:#080E1B;color:white;border:1px solid #29364D;border-radius:10px;font-family:inherit}
+.explore-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.explore-grid img{width:100%;height:180px;object-fit:cover;border-radius:14px}
+.reel-placeholder{height:65vh;background:linear-gradient(160deg,#172D4B,#080B14);display:grid;place-items:center;text-align:center;border-radius:20px;border:1px solid #ffffff17}
+@media(min-width:600px){.app{border-left:1px solid #ffffff17;border-right:1px solid #ffffff17}}
 </style>
 </head>
-
 <body>
-
 <div class="app">
 
 <header>
-  <div class="logo">BSENFLOW.</div>
-  <div class="header-icons">
-    <span onclick="showPage('search')">⌕</span>
-    <span onclick="showPage('profile')">♙</span>
-  </div>
+<div class="logo">BSENFLOW<small>CONNECT BEYOND</small></div>
+<div>
+<button class="icon-btn" onclick="openPage('search')">⌕</button>
+<button class="icon-btn" onclick="openPage('profile')">✧</button>
+</div>
 </header>
 
-<!-- HOME -->
 <section id="home" class="page active">
-
 <div class="stories">
-  <div class="story">
-    <img src="https://i.pravatar.cc/100?img=12">
-    Your Story
-  </div>
-  <div class="story">
-    <img src="https://i.pravatar.cc/100?img=32">
-    Alex
-  </div>
-  <div class="story">
-    <img src="https://i.pravatar.cc/100?img=44">
-    Sarah
-  </div>
-  <div class="story">
-    <img src="https://i.pravatar.cc/100?img=15">
-    David
-  </div>
-  <div class="story">
-    <img src="https://i.pravatar.cc/100?img=25">
-    Emma
-  </div>
+<div class="story"><div class="story-ring"><img src="https://i.pravatar.cc/100?img=12"></div>You</div>
+<div class="story"><div class="story-ring"><img src="https://i.pravatar.cc/100?img=32"></div>Alex</div>
+<div class="story"><div class="story-ring"><img src="https://i.pravatar.cc/100?img=44"></div>Sarah</div>
+<div class="story"><div class="story-ring"><img src="https://i.pravatar.cc/100?img=15"></div>David</div>
+<div class="story"><div class="story-ring"><img src="https://i.pravatar.cc/100?img=25"></div>Emma</div>
 </div>
-
 <div class="post">
-  <div class="post-header">
-    <img class="avatar" src="https://i.pravatar.cc/100?img=12">
-    <div>
-      <div class="username">
-        Bharat Sain <span class="verified">✦</span>
-      </div>
-      <small style="color:#8492ac">Founder · BSENFLOW</small>
-    </div>
-  </div>
-
-  <img class="post-image"
-  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900">
-
-  <div class="post-actions">
-    <span class="like" onclick="toggleLike(this)">♡</span>
-    <span onclick="alert('Comments coming soon!')">♧</span>
-    <span onclick="alert('Share coming soon!')">➤</span>
-  </div>
-
-  <div class="caption">
-    <b>BSENFLOW</b> ✨
-    <br>
-    Connect. Create. Inspire.
-    <br>
-    Welcome to a new generation of social networking.
-  </div>
+<div class="post-user">
+<img class="avatar" src="https://i.pravatar.cc/100?img=12">
+<div><div class="user-name">Bharat Sain <span class="verified">✦</span></div><div class="user-sub">Founder · BSENFLOW</div></div>
 </div>
-
+<img class="post-image" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900">
+<div class="post-actions">
+<button class="action" onclick="likePost(this)">♡</button>
+<button class="action" onclick="alert('Comments coming soon!')">♧</button>
+<button class="action" onclick="alert('Share coming soon!')">➤</button>
+<button class="action save" onclick="this.style.color='#48A0FF'">♧</button>
+</div>
+<div class="likes">1,240 likes</div>
+<div class="caption"><b>Bharat Sain</b> ✦ Welcome to BSENFLOW.<br>Connect. Create. Inspire.<br>Experience a new generation of social networking.</div>
+</div>
 </section>
 
-<!-- REELS -->
 <section id="reels" class="page">
-  <h2>Discover Reels ✨</h2>
-  <img style="width:100%;border-radius:15px"
-  src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=900">
-  <p style="margin-top:15px">Your Reels experience starts here.</p>
+<h2 class="section-title">Discover Reels ✨</h2>
+<div class="reel-placeholder"><div><div style="font-size:60px">▷</div><h2>BSENFLOW Reels</h2><p>Short videos. Big creativity.</p></div></div>
 </section>
 
-<!-- CREATE -->
 <section id="create" class="page">
-  <h2>Create Something ✦</h2>
-  <div class="create-box">
-    <h3>Share your moment</h3>
-    <input type="file" accept="image/*,video/*">
-    <textarea placeholder="Write your caption..."></textarea>
-    <button class="btn" onclick="alert('Post publishing requires backend setup!')">
-      Publish Post
-    </button>
-  </div>
+<h2 class="section-title">Create Post ✦</h2>
+<div class="create-card">
+<h3>Share your creativity</h3>
+<input id="postFile" type="file" accept="image/*,video/*">
+<textarea id="captionInput" rows="4" placeholder="What's on your mind?"></textarea>
+<button class="primary-btn" onclick="publishPost()">Share Post →</button>
+<p id="postMessage" style="font-size:12px;margin-top:12px;color:#55A5FF"></p>
+</div>
 </section>
 
-<!-- SEARCH -->
 <section id="search" class="page">
-  <h2>Explore BSENFLOW</h2>
-  <input type="search" placeholder="Search people and creators...">
-  <div class="explore-grid">
-    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500">
-    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500">
-    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500">
-    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500">
-  </div>
+<h2 class="section-title">Explore</h2>
+<input type="search" placeholder="Search creators...">
+<div class="explore-grid">
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500">
+</div>
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="page">
-  <div class="profile">
-    <img src="https://i.pravatar.cc/200?img=12">
-    <h2 style="margin-top:15px">Bharat Sain ✦</h2>
-    <p style="color:#3295ff">@bharatsain</p>
-    <p style="margin-top:12px">Founder of BSENFLOW 🚀</p>
-
-    <div class="stats">
-      <div><strong>0</strong>Posts</div>
-      <div><strong>0</strong>Followers</div>
-      <div><strong>0</strong>Following</div>
-    </div>
-
-    <button class="btn" onclick="alert('Profile editing coming soon!')">
-      Edit Profile
-    </button>
-  </div>
+<div class="profile-head">
+<img class="profile-photo" src="https://i.pravatar.cc/200?img=12" alt="Bharat Sain">
+<div class="profile-name">Bharat Sain ✦</div>
+<div class="profile-user">@bharatsain</div>
+<div class="profile-bio">Founder of BSENFLOW 🚀<br>Connect Beyond Limits.</div>
+</div>
+<div class="stats">
+<div><strong>0</strong><span>Posts</span></div>
+<div><strong>0</strong><span>Followers</span></div>
+<div><strong>0</strong><span>Following</span></div>
+</div>
+<div style="display:flex;gap:10px;justify-content:center">
+<button class="primary-btn" onclick="alert('Profile editing will be connected next!')">Edit Profile</button>
+<button class="outline-btn" onclick="openPage('create')">Create Post</button>
+</div>
 </section>
+
+</div>
 
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="showPage('home',this)">⌂</button>
-  <button class="nav-item" onclick="showPage('reels',this)">▷</button>
-  <button class="nav-item" onclick="showPage('create',this)">⊕</button>
-  <button class="nav-item" onclick="showPage('search',this)">⌕</button>
-  <button class="nav-item" onclick="showPage('profile',this)">♙</button>
+<button class="nav-btn active" onclick="openPage('home',this)">⌂<small>Home</small></button>
+<button class="nav-btn" onclick="openPage('reels',this)">▷<small>Reels</small></button>
+<button class="nav-btn create" onclick="openPage('create',this)">＋</button>
+<button class="nav-btn" onclick="openPage('search',this)">⌕<small>Explore</small></button>
+<button class="nav-btn" onclick="openPage('profile',this)">
+<img class="nav-profile-photo" src="https://i.pravatar.cc/100?img=12" alt="Profile">
+<small>Profile</small>
+</button>
 </nav>
 
-</div>
-
 <script>
-function showPage(page, btn) {
-  document.querySelectorAll('.page').forEach(p => {
-    p.classList.remove('active');
-  });
-
-  document.getElementById(page).classList.add('active');
-
-  document.querySelectorAll('.nav-item').forEach(b => {
-    b.classList.remove('active');
-  });
-
-  if(btn) btn.classList.add('active');
-
-  const buttons = document.querySelectorAll('.nav-item');
-  const pages = ['home','reels','create','search','profile'];
-  buttons.forEach((b,i) => {
-    if(pages[i] === page) b.classList.add('active');
-  });
+function openPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+const ids=['home','reels','create','search','profile'];
+const index=ids.indexOf(id);
+if(index!==-1) document.querySelectorAll('.nav-btn')[index].classList.add('active');
+window.scrollTo(0,0);
 }
-
-function toggleLike(element) {
-  element.classList.toggle('active');
-  element.textContent =
-    element.classList.contains('active') ? '♥' : '♡';
+function likePost(btn){
+const liked=btn.classList.toggle('liked');
+btn.innerHTML=liked?'♥':'♡';
+}
+function publishPost(){
+const file=document.getElementById('postFile').files[0];
+const caption=document.getElementById('captionInput').value;
+const msg=document.getElementById('postMessage');
+if(!file&&!caption.trim()){
+msg.textContent='Please select a photo or write a caption.';
+return;
+}
+msg.textContent='Demo only: Firebase publishing will be connected next.';
 }
 </script>
-
 </body>
 </html>
