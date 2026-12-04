@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080B14">
@@ -179,5 +180,46 @@ return;
 msg.textContent='Demo only: Firebase publishing will be connected next.';
 }
 </script>
+  
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCfBlYDE7hz8yUXTxtUpATBmCqR4qZ1fsI",
+    authDomain: "bsenflow.firebaseapp.com",
+    projectId: "bsenflow",
+    storageBucket: "bsenflow.firebasestorage.app",
+    messagingSenderId: "757334229298",
+    appId: "1:757334229298:web:8d1d9ba615c09d1edad72b",
+    measurementId: "G-4KYD657J4K"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+
+  window.BSENFLOW_AUTH = {
+    auth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    googleProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  };
+
+  console.log("BSENFLOW Firebase Connected!");
+</script>
+
 </body>
 </html>
