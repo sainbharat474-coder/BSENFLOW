@@ -219,6 +219,22 @@ msg.textContent='Demo only: Firebase publishing will be connected next.';
   };
 
   console.log("BSENFLOW Firebase Connected!");
+    // BSENFLOW LOGIN / APP SCREEN CONTROL
+  const loginScreen = document.getElementById("bsenflow-login");
+  const appScreen = document.querySelector(".app");
+  const bottomNav = document.querySelector(".bottom-nav");
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      loginScreen.style.display = "none";
+      appScreen.style.display = "block";
+      bottomNav.style.display = "flex";
+    } else {
+      loginScreen.style.display = "block";
+      appScreen.style.display = "none";
+      bottomNav.style.display = "none";
+    }
+  });
 </script>
 
 <!-- BSENFLOW LOGIN SYSTEM -->
