@@ -221,5 +221,81 @@ msg.textContent='Demo only: Firebase publishing will be connected next.';
   console.log("BSENFLOW Firebase Connected!");
 </script>
 
+<!-- BSENFLOW LOGIN SYSTEM -->
+<div id="bsenflow-login" style="display:none;min-height:100vh;background:#080b14;color:white;font-family:Arial,sans-serif;padding:30px 16px;box-sizing:border-box;">
+  <div style="max-width:390px;margin:50px auto;background:#111827;border:1px solid #26334a;border-radius:22px;padding:28px;box-sizing:border-box;">
+    <h1 style="text-align:center;color:#38bdf8;">BSENFLOW</h1>
+    <p style="text-align:center;color:#94a3b8;">Connect. Share. Grow.</p>
+
+    <input id="bs-email" type="email" placeholder="Email address" style="width:100%;padding:14px;margin:8px 0;box-sizing:border-box;border-radius:10px;border:1px solid #475569;background:#0b1220;color:white;">
+
+    <input id="bs-password" type="password" placeholder="Password" style="width:100%;padding:14px;margin:8px 0;box-sizing:border-box;border-radius:10px;border:1px solid #475569;background:#0b1220;color:white;">
+
+    <button id="bs-login" style="width:100%;padding:14px;margin-top:12px;background:#2563eb;color:white;border:0;border-radius:10px;font-weight:bold;">Log In</button>
+
+    <button id="bs-signup" style="width:100%;padding:14px;margin-top:10px;background:#1e293b;color:white;border:1px solid #475569;border-radius:10px;">Create Account</button>
+
+    <button id="bs-google" style="width:100%;padding:14px;margin-top:10px;background:white;color:#111827;border:0;border-radius:10px;">Continue with Google</button>
+
+    <p id="bs-message" style="text-align:center;color:#fca5a5;margin-top:15px;"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const loginScreen = document.getElementById("bsenflow-login");
+  const email = document.getElementById("bs-email");
+  const password = document.getElementById("bs-password");
+  const message = document.getElementById("bs-message");
+
+  function showMessage(text) {
+    message.textContent = text;
+  }
+
+  function showLogin() {
+    loginScreen.style.display = "block";
+    document.body.style.overflow = "auto";
+  }
+
+  document.getElementById("bs-login").addEventListener("click", async function () {
+    const fb = window.BSENFLOW_AUTH;
+    if (!fb) return showMessage("Firebase connection not found. Please refresh.");
+    try {
+      await fb.signInWithEmailAndPassword(fb.auth, email.value.trim(), password.value);
+      showMessage("Login successful!");
+    } catch (error) {
+      showMessage(error.message);
+    }
+  });
+
+  document.getElementById("bs-signup").addEventListener("click", async function () {
+    const fb = window.BSENFLOW_AUTH;
+    if (!fb) return showMessage("Firebase connection not found. Please refresh.");
+    try {
+      await fb.createUserWithEmailAndPassword(fb.auth, email.value.trim(), password.value);
+      showMessage("Account created successfully!");
+    } catch (error) {
+      showMessage(error.message);
+    }
+  });
+
+  document.getElementById("bs-google").addEventListener("click", async function () {
+    const fb = window.BSENFLOW_AUTH;
+    if (!fb) return showMessage("Firebase connection not found. Please refresh.");
+    try {
+      await fb.signInWithPopup(fb.auth, fb.googleProvider);
+      showMessage("Google login successful!");
+    } catch (error) {
+      showMessage(error.message);
+    }
+  });
+
+  window.BSENFLOW_SHOW_LOGIN = showLogin;
+  window.BSENFLOW_HIDE_LOGIN = function () {
+    loginScreen.style.display = "none";
+  };
+})();
+</script>
+
 </body>
 </html>
